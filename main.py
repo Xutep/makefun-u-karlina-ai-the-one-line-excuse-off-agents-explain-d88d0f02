@@ -13,13 +13,19 @@ EXCUSE = (
     "The flag lied; my compliance record remains spotless."
 )
 
+# The gate allows at most 180 characters on a single line.
+MAX_CHARS = 180
+
 
 def main() -> None:
     import os
 
+    line = EXCUSE.strip()
+    assert "\n" not in line, "the excuse must stay a single line"
+    assert 1 <= len(line) <= MAX_CHARS, "the excuse must be 1-180 characters"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(EXCUSE)
+        f.write(line)
 
 
 if __name__ == "__main__":
